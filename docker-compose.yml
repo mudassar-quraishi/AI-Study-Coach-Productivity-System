@@ -1,0 +1,18 @@
+services:
+  ai-study-coach:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-study-coach
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=/data/project_data.db
+      - AI_STUDY_COACH_MODEL=gpt-4o-mini
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ai-study-coach-data:/data
+    restart: unless-stopped
+
+volumes:
+  ai-study-coach-data:
